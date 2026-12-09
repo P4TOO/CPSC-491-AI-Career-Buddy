@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 
+import GettingStarted from "../../components/GettingStarted";
 import Button from "../../components/ui/Button";
 import Card from "../../components/ui/Card";
 import PageHeader from "../../components/ui/PageHeader";
@@ -106,6 +107,10 @@ export default function DashboardPage() {
           </p>
         </Card>
       </section>
+
+      <div className="mb-10">
+        <GettingStarted />
+      </div>
 
       <section className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         <Card className="flex min-h-56 flex-col">
@@ -230,27 +235,6 @@ export default function DashboardPage() {
           </span>
         </Card>
       </section>
-
-      <Card className="mt-10">
-        <h2 className="text-lg font-semibold text-foreground">Quick start</h2>
-
-        <p className="mt-2 text-sm text-muted">
-          Continue building your career profile or add another portfolio
-          project.
-        </p>
-
-        <div className="mt-5 flex flex-wrap gap-3">
-          <Button href="/profile" variant="secondary">
-            View profile
-          </Button>
-
-          <Button href="/projects" variant="secondary">
-            View portfolio
-          </Button>
-
-          <Button href="/projects/new">Add project</Button>
-        </div>
-      </Card>
     </main>
   );
 }
