@@ -36,9 +36,9 @@ PR #8 passed all eight checks at head SHA `6c167540e87a0eabf2610bde7012c2e22113d
 | Item                                               | Evidence (link / screenshot) | Result |
 | -------------------------------------------------- | ---------------------------- | ------ |
 | `main` protection rules (required checks, reviews) | [Main Branch Protection](https://github.com/P4TOO/CPSC-491-AI-Career-Buddy/rules/29253938), [active rules on `main`](https://api.github.com/repos/P4TOO/CPSC-491-AI-Career-Buddy/rules/branches/main) | GitHub reports an active branch ruleset on the default branch, `main`. It requires one approving review and six GitHub Actions checks, and blocks branch deletion and force pushes. |
-| Deliberately failing PR (which check failed)       | TBD                          | TBD    |
-| Merge button blocked on that PR                    | TBD                          | TBD    |
-| Failing PR closed without merging                  | TBD                          | TBD    |
+| Deliberately failing PR (which check failed)       | [Temporary PR #16](https://github.com/P4TOO/CPSC-491-AI-Career-Buddy/pull/16), [Frontend CI failure](https://github.com/P4TOO/CPSC-491-AI-Career-Buddy/actions/runs/48709905706/job/149730302441) | The intentional assertion failed and GitHub reported `frontend` as a failed required check. |
+| Merge blocked on that PR                           | [PR #16 checks](https://github.com/P4TOO/CPSC-491-AI-Career-Buddy/pull/16/checks) | While the non-draft PR was open and had no merge conflicts, GitHub reported `mergeStateStatus: BLOCKED`. Approval was also pending, and the Career Profiles RLS check independently failed because the runner could not bind Supabase port 54322. |
+| Failing PR closed without merging                  | [Closed PR #16](https://github.com/P4TOO/CPSC-491-AI-Career-Buddy/pull/16) | GitHub reported `state: closed` and `merged: false`. The `required-check-proof` branch was deleted. |
 
 ## Playwright E2E (C40CS-42)
 
