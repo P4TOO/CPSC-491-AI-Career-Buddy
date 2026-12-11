@@ -40,8 +40,6 @@ jobs:
       - name: Type check and build
         run: npm run build
 
-      # Runs Vitest, then the node:test files. Needs no secrets: the database
-      # is mocked. Live-Supabase tests are excluded (see `test:integration`).
       - name: Tests
         run: npm test
 
@@ -56,10 +54,8 @@ jobs:
         with:
           deno-version: v2.x
 
-      # API modules that Edge Functions import must work under Deno. Add new
-      # shared modules to this list.
       - name: Check shared modules under Deno
-        run: deno check api/src/utils/skills.ts
+        run: deno check supabase/functions/_shared/skills.ts
 
       - name: Detect Edge Functions
         id: detect
@@ -108,12 +104,13 @@ jobs:
           docker ps -a
           supabase start --debug
 
-      - name: Apply projects migration
+      - name: Verify projects migration
         run: |
           DB_CONTAINER="$(docker ps --filter 'name=supabase_db_' --format '{{.Names}}' | head -n 1)"
           test -n "$DB_CONTAINER"
-          cat api/src/database/migrations/001_create_projects.sql |
-            docker exec -i "$DB_CONTAINER" psql -U postgres -d postgres
+          docker exec "$DB_CONTAINER" \
+            psql -U postgres -d postgres -v ON_ERROR_STOP=1 \
+            -c "SELECT 1 FROM public.projects LIMIT 1;"
 
       - name: Reload PostgREST schema
         run: |
@@ -130,7 +127,8 @@ jobs:
           deno test --allow-env --allow-net supabase/tests/projects_rls_test.ts
 
   # C40CS-69 (SOC 2 CC6.1): two-user RLS regression for career_profiles.
-  # `supabase start` applies supabase/migrations, so the table already exists.
+  # C40CS-44: user-scoped roadmap progress RLS regression.
+  # Supabase start automatically applies supabase/migrations.
   career-profiles-rls:
     name: Career Profiles RLS regression
     runs-on: ubuntu-latest
@@ -158,3 +156,10 @@ jobs:
           eval "$(supabase status -o env | grep -E '^(API_URL|ANON_KEY|SERVICE_ROLE_KEY)=')"
           export API_URL ANON_KEY SERVICE_ROLE_KEY
           deno test --allow-env --allow-net supabase/tests/career_profiles_rls_test.ts
+
+      - name: Run roadmap progress RLS regression
+        shell: bash
+        run: |
+          eval "$(supabase status -o env | grep -E '^(API_URL|ANON_KEY|SERVICE_ROLE_KEY)=')"
+          export API_URL ANON_KEY SERVICE_ROLE_KEY
+          deno test --allow-env --allow-net supabase/tests/roadmap_rls_test.ts
