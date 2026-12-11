@@ -44,20 +44,9 @@ PR #8 passed all eight checks at head SHA `6c167540e87a0eabf2610bde7012c2e22113d
 
 | Item                     | Link | Result |
 | ------------------------ | ---- | ------ |
-| Playwright run           | [PR #3 Frontend CI](https://github.com/P4TOO/CPSC-491-AI-Career-Buddy/actions/runs/48243028548) | Passed. The E2E and artifact upload steps both succeeded. |
-| Trace / report artifact  | [playwright-traces](https://github.com/P4TOO/CPSC-491-AI-Career-Buddy/actions/runs/48243028548/artifacts/16255936904) | Downloaded and verified the HTML report and six `trace.zip` files. |
-| Tests passed / total     | [Frontend job](https://github.com/P4TOO/CPSC-491-AI-Career-Buddy/actions/runs/48243028548/job/148094538968) | 6/6 Playwright tests passed. |
-
-## Deployed Edge Function CORS (C40CS-78)
-
-Verified `OPTIONS` preflights on 2026-12-10 with the release smoke script. The allowed origin was `https://career-buddy-site.careerlm.workers.dev`. The unlisted origin was `https://evil.example`.
-
-| Edge Function | Allowed origin | Unlisted origin |
-| ------------- | -------------- | --------------- |
-| `resume` | HTTP 200, `Access-Control-Allow-Origin` matched, `Vary` included `Origin` | HTTP 403, no `Access-Control-Allow-Origin` |
-| `jobs` | HTTP 200, `Access-Control-Allow-Origin` matched, `Vary` included `Origin` | HTTP 403, no `Access-Control-Allow-Origin` |
-| `profile` | HTTP 200, `Access-Control-Allow-Origin` matched, `Vary` included `Origin` | HTTP 403, no `Access-Control-Allow-Origin` |
-| `projects` | HTTP 200, `Access-Control-Allow-Origin` matched, `Vary` included `Origin` | HTTP 403, no `Access-Control-Allow-Origin` |
+| Playwright run           | TBD  | TBD    |
+| Trace / report artifact  | TBD  | TBD    |
+| Tests passed / total     | TBD  |        |
 
 ## Smoke verification (C40CS-57, C40CS-63)
 
@@ -131,3 +120,6 @@ The Chromium suite passed 7/7 against the deployed frontend with `PLAYWRIGHT_BAS
 - [x] Smoke script exits 0 against production (16/16)
 - [x] All 10 regression checks passed
 - [ ] Residual risks reviewed
+
+## Profile and Roadmap release regression
+See [Profile and Roadmap regression](profile-roadmap-regression.md). Evidence pending release execution.
