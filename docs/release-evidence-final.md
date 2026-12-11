@@ -35,7 +35,7 @@ PR #8 passed all eight checks at head SHA `6c167540e87a0eabf2610bde7012c2e22113d
 
 | Item                                               | Evidence (link / screenshot) | Result |
 | -------------------------------------------------- | ---------------------------- | ------ |
-| `main` protection rules (required checks, reviews) | TBD                          | TBD    |
+| `main` protection rules (required checks, reviews) | [Main Branch Protection](https://github.com/P4TOO/CPSC-491-AI-Career-Buddy/rules/29253938), [active rules on `main`](https://api.github.com/repos/P4TOO/CPSC-491-AI-Career-Buddy/rules/branches/main) | GitHub reports an active branch ruleset on the default branch, `main`. It requires one approving review and six GitHub Actions checks, and blocks branch deletion and force pushes. |
 | Deliberately failing PR (which check failed)       | TBD                          | TBD    |
 | Merge button blocked on that PR                    | TBD                          | TBD    |
 | Failing PR closed without merging                  | TBD                          | TBD    |
