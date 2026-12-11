@@ -58,7 +58,7 @@ jobs:
       - name: Verify deployed Edge Functions
         shell: bash
         run: |
-          FUNCTIONS=("resume" "jobs" "profile" "projects")
+          FUNCTIONS=("resume" "jobs" "profile" "projects" "roadmap")
           FAILED_FUNCTIONS=()
 
           for function_name in "${FUNCTIONS[@]}"; do
@@ -135,5 +135,5 @@ jobs:
             echo "- Version: \`${{ steps.version.outputs.value }}\`"
             echo "- Commit: \`${GITHUB_SHA}\`"
             echo "- Database migrations: applied (see the List migrations step)"
-            echo "- Edge Function health checks: resume, jobs, profile, projects passed"
+            echo "- Edge Function health checks: resume, jobs, profile, projects, roadmap passed"
           } >> "$GITHUB_STEP_SUMMARY"
