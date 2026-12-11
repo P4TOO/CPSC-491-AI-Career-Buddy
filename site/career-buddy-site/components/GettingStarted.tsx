@@ -40,7 +40,7 @@ export const gettingStartedSteps: GettingStartedStep[] = [
     title: "Check your job matches",
     description:
       "Browse jobs and see which required skills you already have and which ones you still need.",
-    href: "/",
+    href: "/jobs",
     action: "Browse jobs",
   },
 ];

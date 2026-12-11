@@ -79,7 +79,7 @@ describe("GettingStarted help panel", () => {
       ["Set up profile", "/onboarding"],
       ["Upload resume", "/resume"],
       ["Add project", "/projects/new"],
-      ["Browse jobs", "/"],
+      ["Browse jobs", "/jobs"],
     ];
 
     for (const [name, href] of links) {
